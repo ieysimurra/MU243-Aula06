@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Música Concreta Instrumental: Uma Exploração de Helmut Lachenmann</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Warm Neutrals -->
+    <!-- Application Structure Plan: A thematic, single-page application designed for non-linear exploration. The structure includes a sticky navigation bar for easy access to key sections: 'Início', 'Conceitos', 'Comparações', 'Técnicas & Obras', 'Estética', 'Exercícios', 'Referências', and the new 'Audiovisual'. This organization prioritizes user-driven learning. The new 'Audiovisual' section uses responsive IFRAMEs embedded in a grid layout, grouped by theme (Pression, Context, Techniques), allowing immediate media consumption. This design facilitates a hands-on analytical approach, connecting abstract concepts to real sonic phenomena and performances. -->
+    <!-- Visualization & Content Choices: 
+        1. Report Info: Lachenmann vs. Schaeffer comparison. Goal: Compare. Viz/Method: Radar Chart (Chart.js) + HTML Table. Interaction: Tooltips on hover for chart; direct table display.
+        2. Report Info: Extended Techniques & Key Works. Goal: Organize/Inform. Viz/Method: Tabbed Interface with HTML Tables. Interaction: Click tabs to switch instrument families; click cards to open detailed modals.
+        3. Report Info: Exercises. Goal: Assess/Reinforce. Viz/Method: HTML Questions with revealable Answer Keys. Interaction: Click to show/hide answers.
+        4. Report Info: Audiovisual Material. Goal: Illustrate/Engage. Viz/Method: Embedded YouTube IFRAMEs (responsive grid). Interaction: Direct playback within the app. Justification: Provides direct access to the required sonic examples, crucial for experimental music analysis.
+    -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8f7f5;
+            color: #44403c;
+        }
+        h1, h2, h3 {
+            font-family: 'Lora', serif;
+        }
+        .nav-link {
+            transition: color 0.3s, border-bottom-color 0.3s;
+            border-bottom: 2px solid transparent;
+        }
+        .nav-link:hover, .nav-link.active {
+            color: #2563eb;
+            border-bottom-color: #2563eb;
+        }
+        .content-card {
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .content-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        .modal {
+            transition: opacity 0.3s ease;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+        .answer-box {
+            background-color: #f0fdf4;
+            border-left: 4px solid #22c55e;
+            color: #166534;
+        }
+        .answer-toggle-button {
+            background-color: #3b82f6;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .answer-toggle-button:hover {
+            background-color: #2563eb;
+        }
+    </style>
+</head>
+<body class="bg-stone-50 text-stone-800 leading-relaxed">
+
+    <!-- Header -->
+    <header id="inicio" class="text-center py-16 md:py-24 bg-white shadow-sm">
+        <div class="container mx-auto px-6">
+            <h1 class="text-4xl md:text-6xl font-bold text-stone-900">Música Concreta Instrumental</h1>
+            <p class="mt-4 text-lg md:text-xl text-stone-600 max-w-3xl mx-auto">Uma exploração interativa da sonoridade "real" e da filosofia composicional de <span class="font-semibold text-blue-600">Helmut Lachenmann</span>.</p>
+        </div>
+    </header>
+
+    <!-- Sticky Navigation -->
+    <nav id="navbar" class="sticky top-0 bg-white/80 backdrop-blur-md shadow-md z-50">
+        <div class="container mx-auto px-6">
+            <div class="flex justify-center items-center h-16 text-xs md:text-base overflow-x-auto whitespace-nowrap">
+                <a href="#inicio" class="nav-link px-3 py-2 text-stone-700 font-semibold">Início</a>
+                <a href="#conceitos" class="nav-link px-3 py-2 text-stone-700 font-semibold">Conceitos</a>
+                <a href="#comparacoes" class="nav-link px-3 py-2 text-stone-700 font-semibold">Comparações</a>
+                <a href="#tecnicas-obras" class="nav-link px-3 py-2 text-stone-700 font-semibold">Técnicas & Obras</a>
+                <a href="#estetica" class="nav-link px-3 py-2 text-stone-700 font-semibold">Estética</a>
+                <a href="#exercicios" class="nav-link px-3 py-2 text-stone-700 font-semibold">Exercícios</a>
+                <a href="#referencias" class="nav-link px-3 py-2 text-stone-700 font-semibold">Referências</a>
+                <a href="#audiovisual" class="nav-link px-3 py-2 text-stone-700 font-semibold">Audiovisual</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container mx-auto px-6 py-12 md:py-16 space-y-24">
+
+        <!-- Conceitos Section -->
+        <section id="conceitos" class="scroll-mt-20">
+            <h2 class="text-3xl md:text-4xl font-bold text-center text-stone-900">Conceitos-Chave</h2>
+            <p class="text-center mt-4 max-w-2xl mx-auto text-stone-600">A filosofia de Lachenmann é construída sobre ideias radicais que redefinem a escuta. Clique nos cartões abaixo para explorar os pilares do seu pensamento.</p>
+            <div class="mt-12 grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="concept-card content-card bg-white p-6 rounded-lg shadow-sm cursor-pointer" data-title="Música Concreta Instrumental" data-content="<p>Criado por Lachenmann, o termo descreve uma música onde o som é uma 'mensagem de sua própria origem mecânica'. O foco não é o som final, mas a <strong>energia e o processo físico</strong> da sua produção no instrumento acústico. Ele transpõe a ideia de 'concreto' de Schaeffer (sons gravados) para a ação física e energética do performer.</p>">
+                    <h3 class="text-xl font-bold text-blue-700">Música Concreta Instrumental</h3>
+                    <p class="mt-2 text-stone-600">A exploração da energia física da produção sonora.</p>
+                </div>
+                <div class="concept-card content-card bg-white p-6 rounded-lg shadow-sm cursor-pointer" data-title="A Sonoridade 'Real'" data-content="<p>Lachenmann busca a 'sonoridade real', que é a revelação da <strong>energia imediata</strong> quando um som é produzido. É uma escuta focada no 'o que aconteceu' na geração do som, em vez de qualidades estéticas pré-definidas como melodia ou harmonia. Ele compara isso a ouvir um acidente de carro: a atenção se volta para o evento, não para suas qualidades 'musicais'.</p>">
+                    <h3 class="text-xl font-bold text-blue-700">A Sonoridade "Real"</h3>
+                    <p class="mt-2 text-stone-600">A revelação da energia e materialidade na origem do som.</p>
+                </div>
+                <div class="concept-card content-card bg-white p-6 rounded-lg shadow-sm cursor-pointer" data-title="Desfamiliarização (Verfremdung)" data-content="<p>Emprestando o termo de Bertolt Brecht, Lachenmann aplica a 'desfamiliarização' à técnica instrumental. O objetivo é subverter as expectativas do ouvinte, forçando uma nova percepção dos instrumentos. Sons convencionais são 'arqueados, pressionados, batidos, rasgados', revelando qualidades sonoras que se assemelham mais à realidade cotidiana do que ao som musical tradicional.</p>">
+                    <h3 class="text-xl font-bold text-blue-700">Desfamiliarização</h3>
+                    <p class="mt-2 text-stone-600">Quebrar hábitos de escuta para revelar o som de uma nova maneira.</p>
+                </div>
+                <div class="concept-card content-card bg-white p-6 rounded-lg shadow-sm cursor-pointer" data-title="Klangtypen (Tipos de Som)" data-content="
+                    <p class='mb-4'>Em seu ensaio seminal, 'Klangtypen der Neuen Musik' (Tipos de Som da Nova Música), Lachenmann discute a 'emancipação do som acusticamente definido' na música do século XX. Ele enfatiza a diferenciação crucial entre <strong>som como estado</strong> (cuja duração é indefinida e determinada externamente) e <strong>som como processo</strong> (cuja duração é intrinsecamente definida por sua forma característica).</p>
+                    <div class='overflow-x-auto'>
+                        <table class='min-w-full bg-white border border-stone-200 rounded-lg'>
+                            <thead>
+                                <tr class='bg-stone-100 text-stone-700 uppercase text-xs leading-normal'>
+                                    <th class='py-3 px-6 text-left'>Tipo de Som</th>
+                                    <th class='py-3 px-6 text-left'>Característica Principal</th>
+                                    <th class='py-3 px-6 text-left'>Exemplo/Implicação</th>
+                                </tr>
+                            </thead>
+                            <tbody class='text-stone-600 text-sm font-light'>
+                                <tr class='border-b border-stone-200 hover:bg-stone-50'>
+                                    <td class='py-3 px-6'><strong>Cadential-Sound</strong></td>
+                                    <td class='py-3 px-6'>Processo com forma/desenvolvimento intrínseco; duração definida internamente</td>
+                                    <td class='py-3 px-6'>Análogo à cadência tonal; constrói ou desintegra em um movimento</td>
+                                </tr>
+                                <tr class='border-b border-stone-200 hover:bg-stone-50'>
+                                    <td class='py-3 px-6'><strong>Timbre-Sound</strong></td>
+                                    <td class='py-3 px-6'>Estado com duração arbitrária, determinada externamente; caráter percebido imediatamente</td>
+                                    <td class='py-3 px-6'>Duração arbitrária; o ouvido registra a soma vertical estável de alturas ou parciais</td>
+                                </tr>
+                                <tr class='border-b border-stone-200 hover:bg-stone-50'>
+                                    <td class='py-3 px-6'><strong>Fluctuation-Sound</strong></td>
+                                    <td class='py-3 px-6'>Processo interno repetitivo em estado estático; variação periódica percebida</td>
+                                    <td class='py-3 px-6'>Efeito de condição estática, mas com tempo inato característico independente da duração real</td>
+                                </tr>
+                                <tr class='border-b border-stone-200 hover:bg-stone-50'>
+                                    <td class='py-3 px-6'><strong>Texture-Sound</strong></td>
+                                    <td class='py-3 px-6'>Mudança constante de micro-características; tempo inato vago/indefinido</td>
+                                    <td class='py-3 px-6'>Percepção estatística do todo; pode mudar sem repetir, mas eventualmente se torna estática</td>
+                                </tr>
+                                <tr class='hover:bg-stone-50'>
+                                    <td class='py-3 px-6'><strong>Structural-Sound</strong></td>
+                                    <td class='py-3 px-6'>Fusão de aspecto sonoro e formal; processo único, não extensível arbitrariamente</td>
+                                    <td class='py-3 px-6'>Nova concepção de som/estrutura; detalhes interagem para criar um caráter geral novo</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p class='mt-4 text-sm text-stone-600'>Os 'Klangtypen' demonstram que Lachenmann não está interessado em ruído aleatório, mas em uma abordagem sistemática e estrutural para sons de altura não definida.</p>
+                ">
+                    <h3 class="text-xl font-bold text-blue-700">Klangtypen</h3>
+                    <p class="mt-2 text-stone-600">Uma abordagem estrutural para a classificação de sons não convencionais.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Comparações Section -->
+        <section id="comparacoes" class="scroll-mt-20">
+            <h2 class="text-3xl md:text-4xl font-bold text-center text-stone-900">Pioneiros em Perspectiva</h2>
+            <p class="text-center mt-4 max-w-2xl mx-auto text-stone-600">A inovação de Lachenmann fica mais clara quando comparada a outros gigantes da vanguarda do século XX. Os gráficos e tabelas abaixo visualizam as principais diferenças e semelhanças filosóficas.</p>
+            <div class="mt-12 grid md:grid-cols-2 gap-8 md:gap-16 items-center">
+                <div>
+                    <h3 class="text-2xl font-bold text-center mb-4 text-stone-800">Lachenmann vs. Schaeffer</h3>
+                    <div class="chart-container">
+                        <canvas id="schaefferChart"></canvas>
+                    </div>
+                    <p class="mt-4 text-sm text-stone-600 text-center">Enquanto Schaeffer partia de sons gravados ('concretos'), Lachenmann aplica a ideia de 'concreto' à ação física e energética sobre o instrumento acústico.</p>
+                    <div class="mt-8 overflow-x-auto">
+                        <table class="min-w-full bg-white border border-stone-200 rounded-lg">
+                            <thead>
+                                <tr class="bg-stone-100 text-stone-700 uppercase text-xs leading-normal">
+                                    <th class="py-3 px-6 text-left">Característica</th>
+                                    <th class="py-3 px-6 text-left">Música Concreta (Pierre Schaeffer)</th>
+                                    <th class="py-3 px-6 text-left">Música Concreta Instrumental (Helmut Lachenmann)</th>
+                                </tr>
+                            </thead>
+                            <tbody class="text-stone-600 text-sm font-light">
+                                <tr class="border-b border-stone-200 hover:bg-stone-50">
+                                    <td class="py-3 px-6"><strong>Material Sonoro</strong></td>
+                                    <td class="py-3 px-6">Sons gravados do cotidiano, ruídos, trechos musicais</td>
+                                    <td class="py-3 px-6">Potencialidades dos instrumentos acústicos</td>
+                                </tr>
+                                <tr class="border-b border-stone-200 hover:bg-stone-50">
+                                    <td class="py-3 px-6"><strong>Método de Composição</strong></td>
+                                    <td class="py-3 px-6">Manipulação via colagem, edição, transformação eletrônica</td>
+                                    <td class="py-3 px-6">Exploração de técnicas estendidas, revelação do processo físico</td>
+                                </tr>
+                                <tr class="border-b border-stone-200 hover:bg-stone-50">
+                                    <td class="py-3 px-6"><strong>Foco Principal</strong></td>
+                                    <td class="py-3 px-6">O "objeto sonoro" desvinculado de sua causa</td>
+                                    <td class="py-3 px-6">A revelação da fonte sonora, sua energia e materialidade</td>
+                                </tr>
+                                <tr class="border-b border-stone-200 hover:bg-stone-50">
+                                    <td class="py-3 px-6"><strong>Papel do Instrumento</strong></td>
+                                    <td class="py-3 px-6">Meio para produção de sons a serem gravados</td>
+                                    <td class="py-3 px-6">Corpo sonoro a ser explorado em suas resistências e energias</td>
+                                </tr>
+                                <tr class="border-b border-stone-200 hover:bg-stone-50">
+                                    <td class="py-3 px-6"><strong>Papel do Performer</strong></td>
+                                    <td class="py-3 px-6">Não presente na performance ao vivo (música gravada)</td>
+                                    <td class="py-3 px-6">Gesto físico, ação e energia como material composicional</td>
+                                </tr>
+                                <tr class="hover:bg-stone-50">
+                                    <td class="py-3 px-6"><strong>Tipo de Escuta</strong></td>
+                                    <td class="py-3 px-6">Escuta Reduzida (écoute réduite)</td>
+                                    <td class="py-3 px-6">Escuta da "Sonoridade Real" (foco na energia da produção)</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="text-2xl font-bold text-center mb-4 text-stone-800">Lachenmann vs. Cage</h3>
+                    <div class="chart-container">
+                        <canvas id="cageChart"></canvas>
+                    </div>
+                     <p class="mt-4 text-sm text-stone-600 text-center">Cage buscava 'deixar os sons serem eles mesmos', muitas vezes usando o acaso. Lachenmann, ao contrário, 'cria ativamente', com controle preciso sobre a energia e o gesto performático.</p>
+                     <div class="mt-8 overflow-x-auto">
+                        <table class="min-w-full bg-white border border-stone-200 rounded-lg">
+                            <thead>
+                                <tr class="bg-stone-100 text-stone-700 uppercase text-xs leading-normal">
+                                    <th class="py-3 px-6 text-left">Característica</th>
+                                    <th class="py-3 px-6 text-left">John Cage</th>
+                                    <th class="py-3 px-6 text-left">Helmut Lachenmann</th>
+                                </tr>
+                            </thead>
+                            <tbody class="text-stone-600 text-sm font-light">
+                                <tr class="border-b border-stone-200 hover:bg-stone-50">
+                                    <td class="py-3 px-6"><strong>Filosofia Sonora</strong></td>
+                                    <td class="py-3 px-6">"Deixar os sons serem eles mesmos"</td>
+                                    <td class="py-3 px-6">"Som como experiência de energia"</td>
+                                </tr>
+                                <tr class="border-b border-stone-200 hover:bg-stone-50">
+                                    <td class="py-3 px-6"><strong>Abordagem à Composição</strong></td>
+                                    <td class="py-3 px-6">Indeterminação, acaso, libertar o som da intenção expressiva do compositor</td>
+                                    <td class="py-3 px-6">Criação ativa, estruturalismo dialético, revelação da materialidade e resistências do instrumento</td>
+                                </tr>
+                                <tr class="border-b border-stone-200 hover:bg-stone-50">
+                                    <td class="py-3 px-6"><strong>Papel do Performer</strong></td>
+                                    <td class="py-3 px-6">Facilitador para que os sons existam; executor de ações que permitem o som</td>
+                                    <td class="py-3 px-6">Explorador ativo da materialidade do instrumento; co-criador que revela a "anatomia" do som</td>
+                                </tr>
+                                <tr class="border-b border-stone-200 hover:bg-stone-50">
+                                    <td class="py-3 px-6"><strong>Uso de Técnicas Estendidas</strong></td>
+                                    <td class="py-3 px-6">Preparação do instrumento *antes* da performance (e.g., piano preparado)</td>
+                                    <td class="py-3 px-6">Exploração das possibilidades do instrumento *durante* a performance; foco no gesto físico e energia</td>
+                                </tr>
+                                <tr class="hover:bg-stone-50">
+                                    <td class="py-3 px-6"><strong>Relação com o Ruído</strong></td>
+                                    <td class="py-3 px-6">Inclusão de todos os sons, sem hierarquia entre tom e ruído</td>
+                                    <td class="py-3 px-6">Rejeição do termo "ruído" (prefere "elementos sonoros"); integração estrutural de sons não convencionais</td>
+                                </tr>
+                                <tr class="hover:bg-stone-50">
+                                    <td class="py-3 px-6"><strong>Exemplo Emblemático</strong></td>
+                                    <td class="py-3 px-6">Piano Preparado (e.g., Sonatas and Interludes)</td>
+                                    <td class="py-3 px-6">Música Concreta Instrumental (e.g., Pression, Guero, Dal Niente)</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Técnicas & Obras Section -->
+        <section id="tecnicas-obras" class="scroll-mt-20">
+            <h2 class="text-3xl md:text-4xl font-bold text-center text-stone-900">O Universo Sonoro na Prática</h2>
+            <p class="text-center mt-4 max-w-2xl mx-auto text-stone-600">A "desfamiliarização" de Lachenmann ganha vida através de um vasto arsenal de técnicas estendidas. Explore como ele transforma instrumentos tradicionais e analise obras que definiram seu estilo.</p>
+            <div class="mt-12">
+                <div class="mb-8">
+                    <div class="border-b border-stone-300 flex justify-center">
+                        <button class="tech-tab-button px-6 py-3 text-lg font-semibold text-blue-600 border-b-2 border-blue-600" data-target="cordas">Cordas</button>
+                        <button class="tech-tab-button px-6 py-3 text-lg font-semibold text-stone-500" data-target="madeiras">Madeiras</button>
+                        <button class="tech-tab-button px-6 py-3 text-lg font-semibold text-stone-500" data-target="piano">Piano</button>
+                    </div>
+                </div>
+
+                <div id="cordas" class="tech-tab-content space-y-4">
+                    <p class="text-center text-stone-600 mb-6">Nas cordas, Lachenmann foca na fricção, pressão e nos pontos de contato não convencionais para extrair uma paleta sonora radicalmente nova.</p>
+                    <div class="overflow-x-auto">
+                        <table class="min-w-full bg-white border border-stone-200 rounded-lg">
+                            <thead>
+                                <tr class="bg-stone-100 text-stone-700 uppercase text-xs leading-normal">
+                                    <th class="py-3 px-6 text-left">Técnica Estendida</th>
+                                    <th class="py-3 px-6 text-left">Efeito Sonoro Característico</th>
+                                </tr>
+                            </thead>
+                            <tbody class="text-stone-600 text-sm font-light">
+                                <tr class="border-b border-stone-200 hover:bg-stone-50">
+                                    <td class="py-3 px-6"><strong>Pressão de arco extrema</strong></td>
+                                    <td class="py-3 px-6">Sons ásperos, distorcidos ("crunching"), de alta energia.</td>
+                                </tr>
+                                <tr class="border-b border-stone-200 hover:bg-stone-50">
+                                    <td class="py-3 px-6"><strong>Arco atrás da ponte (Bowing behind the bridge)</strong></td>
+                                    <td class="py-3 px-6">Som tenso, agudo e estridente.</td>
+                                </tr>
+                                <tr class="border-b border-stone-200 hover:bg-stone-50">
+                                    <td class="py-3 px-6"><strong>Col legno (battuto/tratto)</strong></td>
+                                    <td class="py-3 px-6">Efeitos percussivos ou sons ásperos e difusos usando a madeira do arco.</td>
+                                </tr>
+                                <tr class="border-b border-stone-200 hover:bg-stone-50">
+                                    <td class="py-3 px-6"><strong>Scordatura</strong></td>
+                                    <td class="py-3 px-6">Afinação não convencional que altera drasticamente os harmônicos tradicionais, criando novas combinações sonoras.</td>
+                                </tr>
+                                <tr class="border-b border-stone-200 hover:bg-stone-50">
+                                    <td class="py-3 px-6"><strong>Two-handed bowing</strong></td>
+                                    <td class="py-3 px-6">Permite aplicar pressão ou velocidade extremas no arco.</td>
+                                </tr>
+                                <tr class="hover:bg-stone-50">
+                                    <td class="py-3 px-6"><strong>Raspagem e Tapping</strong></td>
+                                    <td class="py-3 px-6">Sons de atrito com unhas/objetos nas cordas; percussão no espelho do instrumento.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div id="madeiras" class="tech-tab-content hidden space-y-4">
+                    <p class="text-center text-stone-600 mb-6">Em instrumentos de sopro, ele explora os sons da respiração, dos mecanismos das chaves e da própria coluna de ar.</p>
+                     <div class="overflow-x-auto">
+                        <table class="min-w-full bg-white border border-stone-200 rounded-lg">
+                            <thead>
+                                <tr class="bg-stone-100 text-stone-700 uppercase text-xs leading-normal">
+                                    <th class="py-3 px-6 text-left">Técnica Estendida</th>
+                                    <th class="py-3 px-6 text-left">Efeito Sonoro Característico</th>
+                                </tr>
+                            </thead>
+                            <tbody class="text-stone-600 text-sm font-light">
+                                <tr class="border-b border-stone-200 hover:bg-stone-50">
+                                    <td class="py-3 px-6"><strong>Multifônicos</strong></td>
+                                    <td class="py-3 px-6">Produção simultânea de múltiplas alturas.</td>
+                                </tr>
+                                <tr class="border-b border-stone-200 hover:bg-stone-50">
+                                    <td class="py-3 px-6"><strong>Key Clicks</strong></td>
+                                    <td class="py-3 px-6">O som percussivo das chaves do instrumento.</td>
+                                </tr>
+                                <tr class="border-b border-stone-200 hover:bg-stone-50">
+                                    <td class="py-3 px-6"><strong>Air Sounds</strong></td>
+                                    <td class="py-3 px-6">Sons de sopro e respiração, sem altura definida.</td>
+                                </tr>
+                                <tr class="border-b border-stone-200 hover:bg-stone-50">
+                                    <td class="py-3 px-6"><strong>Flutter-tonguing</strong></td>
+                                    <td class="py-3 px-6">Rolar a língua para criar uma oscilação rápida.</td>
+                                </tr>
+                                <tr class="hover:bg-stone-50">
+                                    <td class="py-3 px-6"><strong>Slap-tonguing</strong></td>
+                                    <td class="py-3 px-6">Ataque percussivo com a língua na palheta.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div id="piano" class="tech-tab-content hidden space-y-4">
+                    <p class="text-center text-stone-600 mb-6">Lachenmann transforma o piano, um ícone da altura definida, em um complexo instrumento de percussão e fricção.</p>
+                    <div class="overflow-x-auto">
+                        <table class="min-w-full bg-white border border-stone-200 rounded-lg">
+                            <thead>
+                                <tr class="bg-stone-100 text-stone-700 uppercase text-xs leading-normal">
+                                    <th class="py-3 px-6 text-left">Técnica Estendida</th>
+                                    <th class="py-3 px-6 text-left">Efeito Sonoro Característico</th>
+                                </tr>
+                            </thead>
+                            <tbody class="text-stone-600 text-sm font-light">
+                                <tr class="border-b border-stone-200 hover:bg-stone-50">
+                                    <td class="py-3 px-6"><strong>Deslizar e friccionar</strong></td>
+                                    <td class="py-3 px-6">Sons de raspagem/clique usando unhas ou objetos sobre as teclas ou cordas.</td>
+                                </tr>
+                                <tr class="hover:bg-stone-50">
+                                    <td class="py-3 px-6"><strong>Pinçar e percutir</strong></td>
+                                    <td class="py-3 px-6">Sons de percussão (imitando guero) ao pinçar as cordas diretamente ou percutir a caixa de ressonância.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-16">
+                <h3 class="text-2xl font-bold text-center mb-8 text-stone-800">Obras em Foco</h3>
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="work-card content-card bg-white p-6 rounded-lg shadow-sm cursor-pointer" data-title="Pression (1969) para violoncelo solo" data-content="<p>Uma das obras mais emblemáticas da MCI. O violoncelo é 'desfamiliarizado' através de <strong>scordatura</strong> (afinação em Fá, Ré♭, Sol, Lá♭) e técnicas extremas. A peça não é sobre 'tocar' o violoncelo, mas sobre explorar sua <strong>materialidade</strong>. A performance revela a tensão e a energia do conflito entre o performer e as resistências físicas do instrumento. A notação prescreve gestos físicos, não apenas resultados sonoros, tornando o ato de tocar parte integrante da obra.</p>">
+                        <h4 class="text-xl font-bold text-blue-700">Pression (1969)</h4>
+                        <p class="text-stone-500">Violoncelo Solo</p>
+                        <p class="mt-2 text-stone-600">A materialidade do violoncelo levada ao extremo, revelando a energia da performance como material composicional.</p>
+                    </div>
+                    <div class="work-card content-card bg-white p-6 rounded-lg shadow-sm cursor-pointer" data-title="Guero (1970) para piano solo" data-content="<p>Nesta peça, Lachenmann faz um piano de concerto soar como um <strong>guero</strong>, um instrumento de percussão latino-americano. Ele evita quase que totalmente o ataque convencional às teclas. Em vez disso, o performer <strong>desliza as unhas sobre as superfícies das teclas</strong> brancas e pretas e pinça as cordas e os pinos de afinação. É uma 'má-leitura' brilhante do piano, transformando-o em um 'dispositivo de percussão de seis manuais' onde a 'anatomia do som' se torna o foco.</p>">
+                         <h4 class="text-xl font-bold text-blue-700">Guero (1970)</h4>
+                        <p class="text-stone-500">Piano Solo</p>
+                        <p class="mt-2 text-stone-600">O piano reinventado como um instrumento de fricção e percussão, desafiando sua identidade tradicional.</p>
+                    </div>
+                    <div class="work-card content-card bg-white p-6 rounded-lg shadow-sm cursor-pointer" data-title="Dal Niente (Intérieur III) (1970) para clarinete" data-content="<p>Esta obra explora sons no <strong>limiar da audibilidade</strong>, que 'sangram para dentro e para fora do silêncio ressonante'. Lachenmann descreve o instrumento como um 'filtro caracteristicamente manipulado para a respiração do instrumentista'. As modificações independentes nas posições dos dedos, tipos de ataque e formas de articulação na pressão do ar tornam-se uma 'polifonia multi-nível'. As técnicas incluem sons de chave, sons de ar 'sem tom', inalação/exalação, sons 'irregulares', <em>slap-tonguing</em>, dentes na palheta, <em>flutter-tongue</em> e multifônicos.</p>">
+                        <h4 class="text-xl font-bold text-blue-700">Dal Niente (1970)</h4>
+                        <p class="text-stone-500">Clarinete</p>
+                        <p class="mt-2 text-stone-600">Sons no limiar da audibilidade, transformando o clarinete em um filtro para a respiração do instrumentista.</p>
+                    </div>
+                    <div class="work-card content-card bg-white p-6 rounded-lg shadow-sm cursor-pointer" data-title="Gran Torso (1971, rev. 1989) para quarteto de cordas" data-content="<p>Este quarteto é um exemplo de como Lachenmann funde <strong>técnicas não ortodoxas</strong> com uma dinâmica de forma-sonata. Os sons são descritos como mais próximos da música eletrônica e da <em>musique concrète</em> em sua estrutura. A peça explora 'extremos tímbricos e texturais' através de técnicas como torcer o cabelo do arco contra o lado do violino. Lachenmann busca que a estrutura seja 'sentida' visceralmente, não apenas percebida.</p>">
+                        <h4 class="text-xl font-bold text-blue-700">Gran Torso (1971)</h4>
+                        <p class="text-stone-500">Quarteto de Cordas</p>
+                        <p class="mt-2 text-stone-600">Fusão de técnicas não ortodoxas com a forma-sonata, explorando extremos tímbricos e texturais.</p>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Estética Section -->
+        <section id="estetica" class="scroll-mt-20">
+            <h2 class="text-3xl md:text-4xl font-bold text-center text-stone-900">A Estética da Negação e a Crítica à Tradição</h2>
+             <p class="text-center mt-4 max-w-2xl mx-auto text-stone-600">A música de Lachenmann não é apenas uma exploração sonora, mas um ato filosófico e político. Ele desafia a passividade da escuta e a noção de 'beleza' na arte.</p>
+            <div class="mt-12 max-w-4xl mx-auto space-y-8">
+                <div class="bg-white p-8 rounded-lg shadow-sm">
+                    <h3 class="text-2xl font-bold text-stone-800">Além do "Ruído"</h3>
+                    <p class="mt-4 text-stone-700">Nas décadas de 1970 e 80, Lachenmann foi frequentemente rotulado como "compositor de ruído", um termo que ele veementemente rejeitava. Para ele, os sons que utiliza não são aleatórios, mas 'elementos sonoros' integrados a uma <strong>'estrutura sonora'</strong> complexa. A sua música não é sobre o ruído em si, mas sobre a musicalidade intrínseca e a função estrutural que pode ser encontrada em sons não convencionais, organizados numa 'polifonia de relações ordenadas'.</p>
+                </div>
+                <div class="bg-white p-8 rounded-lg shadow-sm">
+                    <h3 class="text-2xl font-bold text-stone-800">Estruturalismo Dialético</h3>
+                    <p class="mt-4 text-stone-700">Lachenmann descreve sua abordagem como 'estruturalismo dialético'. Isso significa que uma <strong>crítica eficaz da tradição exige um engajamento profundo com ela</strong>. Ele não abandona a história, mas a 'desconstrói' para 'reconstruir' algo novo. A sua busca por uma 'beleza que nega o hábito' é um ato de renovação, não de niilismo. O objetivo é 'despertar' a percepção, desafiando o 'aparelho estético' burguês e promovendo uma escuta mais ativa e consciente.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Exercícios de Fixação Section -->
+        <section id="exercicios" class="scroll-mt-20">
+            <h2 class="text-3xl md:text-4xl font-bold text-center text-stone-900">Exercícios de Fixação</h2>
+            <p class="text-center mt-4 max-w-2xl mx-auto text-stone-600">Teste seu conhecimento e reforce o aprendizado sobre a Música Concreta Instrumental de Helmut Lachenmann. Clique em "Mostrar Resposta" para verificar seu entendimento.</p>
+
+            <div class="mt-12 space-y-12">
+                <!-- Question 1 -->
+                <div class="bg-white p-8 rounded-lg shadow-sm">
+                    <h3 class="text-xl font-bold text-stone-800 mb-4">1. Em suas próprias palavras, resuma o conceito de "Música Concreta Instrumental" de Helmut Lachenmann, explicando como ele explora sons "não musicais" e a "materialidade do som" através da "desfamiliarização" da técnica instrumental. Mencione as obras-chave discutidas.</h3>
+                    <button class="answer-toggle-button" data-question="q1">Mostrar Resposta</button>
+                    <div id="answer-q1" class="answer-box mt-4 p-4 rounded-md hidden">
+                        <p class="font-semibold text-lg mb-2">Resposta:</p>
+                        <p>A Música Concreta Instrumental (MCI) de Lachenmann é um estilo composicional que foca nos sons "não musicais" produzidos por instrumentos acústicos, desafiando a escuta convencional. O compositor busca a "sonoridade real", que é a revelação da energia e do processo físico da produção sonora, em vez do som "polido" tradicional. Isso é alcançado pela "desfamiliarização" da técnica instrumental, onde o instrumento é forçado a produzir sons que revelam sua materialidade (ex: arranhões, batidas). Lachenmann critica a "fascinação" pelo som instrumental tradicional, que ele vê como uma ilusão que esconde a verdadeira natureza do som. Obras como *Pression* (violoncelo), *Guero* (piano) e *Dal Niente* (clarinete) são exemplos chave dessa abordagem.</p>
+                        <p class="font-semibold text-lg mt-4 mb-2">Chave de Correção:</p>
+                        <ul class="list-disc list-inside text-sm">
+                            <li>Define "Música Concreta Instrumental" como exploração de sons "não musicais" em instrumentos acústicos.</li>
+                            <li>Explica a "desfamiliarização" e a busca pela "energia imediata" da produção sonora.</li>
+                            <li>Menciona a crítica à "fascinação" pelo som tradicional.</li>
+                            <li>Cita *Pression*, *Guero* e/ou *Dal Niente* como exemplos.</li>
+                        </ul>
+                        <p class="font-semibold text-lg mt-4 mb-2">Comentário:</p>
+                        <p class="text-sm">Uma boa resposta captura a essência da MCI como uma reorientação da escuta para a fisicalidade do som e a intenção crítica de Lachenmann. É importante destacar que a "desfamiliarização" não é aleatória, mas uma técnica deliberada para revelar a "realidade" do som.</p>
+                    </div>
+                </div>
+
+                <!-- Question 2 -->
+                <div class="bg-white p-8 rounded-lg shadow-sm">
+                    <h3 class="text-xl font-bold text-stone-800 mb-4">2. Compare e contraste a "Música Concreta Instrumental" de Lachenmann com a "Música Concreta" de Pierre Schaeffer, destacando as semelhanças e diferenças fundamentais em suas abordagens e o conceito de "concreto" em cada uma.</h3>
+                    <button class="answer-toggle-button" data-question="q2">Mostrar Resposta</button>
+                    <div id="answer-q2" class="answer-box mt-4 p-4 rounded-md hidden">
+                        <p class="font-semibold text-lg mb-2">Resposta:</p>
+                        <p>Ambos Lachenmann e Schaeffer compartilham o foco na "materialidade do som" e na ideia de que qualquer som pode ser material musical. No entanto, o conceito de "concreto" difere: para Schaeffer, o concreto são sons gravados do mundo real, manipulados eletronicamente (ex: colagem, edição). Para Lachenmann, o concreto é a ação física e a energia envolvidas na produção sonora pelos instrumentos acústicos, explorando seus "ruídos" internos. Enquanto Schaeffer busca o "objeto sonoro" desvinculado de sua causa, Lachenmann foca na revelação da própria fonte sonora e do gesto do performer.</p>
+                        <p class="font-semibold text-lg mt-4 mb-2">Chave de Correção:</p>
+                        <ul class="list-disc list-inside text-sm">
+                            <li>Aborda a origem dos materiais sonoros (sons gravados vs. instrumentais).</li>
+                            <li>Discute a "escuta reduzida" de Schaeffer em contraste com a "sonoridade real" de Lachenmann.</li>
+                            <li>Analisa a manipulação sonora (colagem e edição vs. gesto físico e energia).</li>
+                        </ul>
+                        <p class="font-semibold text-lg mt-4 mb-2">Comentário:</p>
+                        <p class="text-sm">É crucial diferenciar o "concreto" em cada abordagem. Schaeffer desvincula o som de sua fonte; Lachenmann revela a fonte e a energia de sua produção. A compreensão dessa distinção é fundamental.</p>
+                    </div>
+                </div>
+
+                <!-- Question 3 -->
+                <div class="bg-white p-8 rounded-lg shadow-sm">
+                    <h3 class="text-xl font-bold text-stone-800 mb-4">3. Qual a importância do conceito de "Klangtypen" (Tipos de Som) na obra de Lachenmann? Como ele o utiliza para refutar a crítica de que sua música seria apenas "ruído" aleatório?</h3>
+                    <button class="answer-toggle-button" data-question="q3">Mostrar Resposta</button>
+                    <div id="answer-q3" class="answer-box mt-4 p-4 rounded-md hidden">
+                        <p class="font-semibold text-lg mb-2">Resposta:</p>
+                        <p>Os "Klangtypen" (Tipos de Som) de Lachenmann são importantes porque oferecem uma taxonomia e uma estrutura sistemática para analisar sons de forma estrutural, diferenciando-os em categorias como *Cadential-Sound* e *Structural-Sound*. Lachenmann utiliza esse conceito para refutar a crítica de "ruído" aleatório, pois demonstra que os sons não convencionais são integrados a uma <strong>estrutura sonora complexa</strong> com funções formais e relações ordenadas, e não são elementos caóticos. Ele mostra que há uma intencionalidade composicional rigorosa por trás da escolha e organização desses sons, provando que são "elementos sonoros" estruturais e não apenas subprodutos indesejados.</p>
+                        <p class="font-semibold text-lg mt-4 mb-2">Chave de Correção:</p>
+                        <ul class="list-disc list-inside text-sm">
+                            <li>Define Klangtypen como uma taxonomia sistemática/estrutural dos sons.</li>
+                            <li>Menciona a distinção entre som como estado e som como processo (duração interna/externa).</li>
+                            <li>Conecta Klangtypen à ideia de que os sons não convencionais têm função formal e não são aleatórios.</li>
+                        </ul>
+                        <p class="font-semibold text-lg mt-4 mb-2">Comentário:</p>
+                        <p class="text-sm">O ponto chave é o <strong>rigor estrutural</strong>. Lachenmann é um compositor altamente estruturado; a inclusão de ruído não implica falta de controle, mas sim uma expansão intencional e sistemática do material sonoro.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Referências Bibliográficas Section -->
+        <section id="referencias" class="scroll-mt-20">
+            <h2 class="text-3xl md:text-4xl font-bold text-center text-stone-900">Referências Bibliográficas para Aprofundamento</h2>
+            <p class="text-center mt-4 max-w-2xl mx-auto text-stone-600">Para aqueles que desejam mergulhar ainda mais na obra e no pensamento de Helmut Lachenmann e no contexto da música contemporânea experimental, segue uma lista de referências selecionadas.</p>
+
+            <div class="mt-12 space-y-8">
+                <div class="bg-white p-8 rounded-lg shadow-sm">
+                    <h3 class="text-2xl font-bold text-stone-800 mb-4">Obras e Escritos de Lachenmann</h3>
+                    <ul class="list-disc list-inside space-y-2 text-stone-700">
+                        <li>LACHENMANN, Helmut. "Klangtypen der Neuen Musik" (Sound-Types of New Music). [Ensaio fundamental sobre a sua estética estrutural do som].</li>
+                        <li>LACHENMANN, Helmut. *Musik als existentielle Erfahrung*. [Coleção de ensaios e palestras].</li>
+                        <li>LACHENMANN, Helmut. *Pression for Cello*. 1969. [Partitura da obra seminal].</li>
+                    </ul>
+                </div>
+
+                <div class="bg-white p-8 rounded-lg shadow-sm">
+                    <h3 class="text-2xl font-bold text-stone-800 mb-4">Análises e Contexto (Clássicas e Atuais)</h3>
+                    <ul class="list-disc list-inside space-y-2 text-stone-700">
+                        <li>WHITTALL, Arnold. *The Cambridge Introduction to Serialism*. Cambridge University Press, 2008. [Contextualiza Lachenmann no pós-Darmstadt].</li>
+                        <li>GRIFFITHS, Paul. *Modern Music and After*. Oxford University Press, 1995. [Discussão da vanguarda dos anos 60 e 70].</li>
+                        <li>FINK, Robert. *The Story of Musical Sound in the Post-Digital Age*. University of Chicago Press, 2017. [Discussões recentes sobre som e materialidade].</li>
+                        <li>HEATHCOTE, Abigail. "Liberating sounds: philosophical perspectives on the music and writings of Helmut Lachenmann." Master's Thesis, University of Durham, 2003. [Análise aprofundada da filosofia de Lachenmann].</li>
+                        <li>TERUGGI, Daniel. "Musique Concrète Today: Its reach, evolution of concepts and role in musical thought." *Organised Sound*, Vol. 12, No. 3 (2007). [Discussão comparativa entre Musique Concrète e sua evolução].</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Audiovisual Section -->
+        <section id="audiovisual" class="scroll-mt-20">
+            <h2 class="text-3xl md:text-4xl font-bold text-center text-stone-900">Material Audiovisual de Referência</h2>
+            <p class="text-center mt-4 max-w-2xl mx-auto text-stone-600">Esses vídeos fornecem exemplos práticos e contexto teórico essencial, permitindo que você ouça a "sonoridade real" e a "desfamiliarização" em ação.</p>
+
+            <!-- Grupo 1: Vídeos Principais sobre Pression -->
+            <h3 class="text-2xl font-bold text-stone-800 mt-12 mb-6 border-b pb-2">1. Estudos de Caso: Pression para Violoncelo Solo</h3>
+            <p class="text-stone-600 mb-6">Assista a diferentes interpretações e análises desta obra seminal, prestando atenção à partitura gráfica e às técnicas visíveis.</p>
+            <div class="grid lg:grid-cols-2 gap-8">
+                <!-- Video 1: Helmut Lachenmann — Pression [w/ score] -->
+                <div class="space-y-2">
+                    <h4 class="font-semibold text-lg text-blue-700">Helmut Lachenmann — Pression [c/ partitura]</h4>
+                    <div class="aspect-video w-full rounded-lg overflow-hidden shadow-lg">
+                        <iframe
+                            class="w-full h-full"
+                            src="https://www.youtube.com/embed/JKrkaLz6JSY"
+                            title="Helmut Lachenmann — Pression [w/ score]"
+                            frameborder="0"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p class="text-sm text-stone-600">Performance com partitura visual da obra Pression para violoncelo solo. Essencial para analisar a notação gráfica e as técnicas em tempo real.</p>
+                </div>
+                <!-- Video 2: Helmut Lachenmann "Pression" with Lucas Fels (subtitles) -->
+                <div class="space-y-2">
+                    <h4 class="font-semibold text-lg text-blue-700">Helmut Lachenmann "Pression" com Lucas Fels (leg.)</h4>
+                    <div class="aspect-video w-full rounded-lg overflow-hidden shadow-lg">
+                        <iframe
+                            class="w-full h-full"
+                            src="https://www.youtube.com/embed/uT__bel-pXk"
+                            title="Helmut Lachenmann 'Pression' with Lucas Fels (subtitles)"
+                            frameborder="0"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p class="text-sm text-stone-600">Performance que inclui sessão de ensaio e legendas. Demonstra o processo de preparação e a intensidade da execução, revelando a "energia imediata".</p>
+                </div>
+                <!-- Video 3: Pression for Solo Cello (1969) -->
+                <div class="space-y-2">
+                    <h4 class="font-semibold text-lg text-blue-700">Pression for Solo Cello (1969) - Performance Original</h4>
+                    <div class="aspect-video w-full rounded-lg overflow-hidden shadow-lg">
+                        <iframe
+                            class="w-full h-full"
+                            src="https://www.youtube.com/embed/hzXZZTWIz5E"
+                            title="Pression for Solo Cello (1969) - composed by Helmut Lachenmann"
+                            frameborder="0"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p class="text-sm text-stone-600">Performance de uma interpretação da obra original de 1969.</p>
+                </div>
+                <!-- Video 4: Helmut Lachenmann, Pression | Ojai Music Festival -->
+                <div class="space-y-2">
+                    <h4 class="font-semibold text-lg text-blue-700">Pression | Jay Campbell (Ojai Music Festival)</h4>
+                    <div class="aspect-video w-full rounded-lg overflow-hidden shadow-lg">
+                        <iframe
+                            class="w-full h-full"
+                            src="https://www.youtube.com/embed/Ia7OId1UjIw"
+                            title="Helmut Lachenmann, Pression | Ojai Music Festival"
+                            frameborder="0"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p class="text-sm text-stone-600">Performance ao vivo por Jay Campbell. Permite comparar diferentes abordagens performáticas da peça.</p>
+                </div>
+            </div>
+
+            <!-- Grupo 2: Outros Vídeos Relevantes de Lachenmann -->
+            <h3 class="text-2xl font-bold text-stone-800 mt-12 mb-6 border-b pb-2">2. Outros Vídeos Relevantes de Lachenmann</h3>
+            <div class="grid lg:grid-cols-2 gap-8">
+                <!-- Video 6: Lachenmann - Ein Kinderspiel (1980) (with score) -->
+                <div class="space-y-2">
+                    <h4 class="font-semibold text-lg text-blue-700">Lachenmann - Ein Kinderspiel (1980) (c/ partitura)</h4>
+                    <div class="aspect-video w-full rounded-lg overflow-hidden shadow-lg">
+                        <iframe
+                            class="w-full h-full"
+                            src="https://www.youtube.com/embed/x3QLddgZkXY"
+                            title="Lachenmann - Ein Kinderspiel (1980) (with score)"
+                            frameborder="0"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p class="text-sm text-stone-600">Obra atípica, escrita em estilo simples para a filha. Demonstra a amplitude estética do compositor para além da MCI.</p>
+                </div>
+                <!-- Video 7: JACK Quartet performs Lachenmann's Grido -->
+                <div class="space-y-2">
+                    <h4 class="font-semibold text-lg text-blue-700">JACK Quartet performs Lachenmann's Grido</h4>
+                    <div class="aspect-video w-full rounded-lg overflow-hidden shadow-lg">
+                        <iframe
+                            class="w-full h-full"
+                            src="https://www.youtube.com/embed/pU0gcbA3oeU"
+                            title="JACK Quartet performs Lachenmann's Grido"
+                            frameborder="0"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p class="text-sm text-stone-600">Performance ao vivo do quarteto de cordas "Grido".</p>
+                </div>
+            </div>
+            
+            <!-- Grupo 3: Música Concreta Original -->
+            <h3 class="text-2xl font-bold text-stone-800 mt-12 mb-6 border-b pb-2">3. Contexto: Música Concreta Original (Pierre Schaeffer)</h3>
+            <p class="text-stone-600 mb-6">Revisite as origens conceituais do termo "concreto" com a obra de Pierre Schaeffer, essencial para entender a nuance da proposta de Lachenmann.</p>
+            <div class="grid lg:grid-cols-3 gap-8">
+                <!-- Video 8: Pierre Schaeffer -- Études de bruits (1948) -->
+                <div class="space-y-2">
+                    <h4 class="font-semibold text-lg text-blue-700">Pierre Schaeffer -- Études de bruits (1948)</h4>
+                    <div class="aspect-video w-full rounded-lg overflow-hidden shadow-lg">
+                        <iframe
+                            class="w-full h-full"
+                            src="https://www.youtube.com/embed/CTf0yE15zzI"
+                            title="Pierre Schaeffer -- Études de bruits (1948)"
+                            frameborder="0"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p class="text-sm text-stone-600">Obras originais de 1948 (Étude aux chemins de fer, Étude aux tourniquets, etc.).</p>
+                </div>
+                <!-- Video 9: Musique Concrete (Introduction) -->
+                <div class="space-y-2">
+                    <h4 class="font-semibold text-lg text-blue-700">Musique Concrete (Introdução)</h4>
+                    <div class="aspect-video w-full rounded-lg overflow-hidden shadow-lg">
+                        <iframe
+                            class="w-full h-full"
+                            src="https://www.youtube.com/embed/c4ea0sBrw6M"
+                            title="Musique Concrete"
+                            frameborder="0"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p class="text-sm text-stone-600">Introdução à técnica experimental de composição musical usando sons gravados.</p>
+                </div>
+                <!-- Video 10: Cosmic Tape Music Club - Pierre Schaeffer -->
+                <div class="space-y-2">
+                    <h4 class="font-semibold text-lg text-blue-700">Definindo Música Concreta e Escuta Acusmática</h4>
+                    <div class="aspect-video w-full rounded-lg overflow-hidden shadow-lg">
+                        <iframe
+                            class="w-full h-full"
+                            src="https://www.youtube.com/embed/ioMFcy-Ul3Y"
+                            title="Cosmic Tape Music Club - Pierre Schaeffer"
+                            frameborder="0"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p class="text-sm text-stone-600">Definindo Música Concreta e o conceito de escuta acusmática.</p>
+                </div>
+            </div>
+            
+            <!-- Grupo 4: Técnicas Estendidas -->
+            <h3 class="text-2xl font-bold text-stone-800 mt-12 mb-6 border-b pb-2">4. Explorando Técnicas Estendidas (Geral)</h3>
+            <p class="text-stone-600 mb-6">Recursos visuais que demonstram as técnicas estendidas em diferentes instrumentos, cruciais para a performance da MCI.</p>
+            <div class="grid lg:grid-cols-4 gap-8">
+                <!-- Video 11: Extended Techniques Explained in 10 Minutes -->
+                <div class="space-y-2">
+                    <h4 class="font-semibold text-base text-blue-700">Extended Techniques Explained in 10 Minutes</h4>
+                    <div class="aspect-video w-full rounded-lg overflow-hidden shadow-lg">
+                        <iframe
+                            class="w-full h-full"
+                            src="https://www.youtube.com/embed/AJRf0okzlKU"
+                            title="Extended Techniques Explained in 10 Minutes"
+                            frameborder="0"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p class="text-sm text-stone-600">Introdução concisa ao mundo das técnicas estendidas.</p>
+                </div>
+                <!-- Video 12: Scratch Tone - Extended Techniques for Violin -->
+                <div class="space-y-2">
+                    <h4 class="font-semibold text-base text-blue-700">Scratch Tone - Técnicas Estendidas (Violino)</h4>
+                    <div class="aspect-video w-full rounded-lg overflow-hidden shadow-lg">
+                        <iframe
+                            class="w-full h-full"
+                            src="https://www.youtube.com/embed/UkOt1Me7FC8"
+                            title="Scratch Tone - Extended Techniques for Violin"
+                            frameborder="0"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p class="text-sm text-stone-600">Demonstração de técnicas de arranhão (scratch-tone) para violino.</p>
+                </div>
+                <!-- Video 13: Cello Lessons: Extended Techniques -->
+                <div class="space-y-2">
+                    <h4 class="font-semibold text-base text-blue-700">Cello Lessons: Técnicas Estendidas (Violoncelo)</h4>
+                    <div class="aspect-video w-full rounded-lg overflow-hidden shadow-lg">
+                        <iframe
+                            class="w-full h-full"
+                            src="https://www.youtube.com/embed/-6eqzXW5OQE"
+                            title="Cello Lessons: Extended Techniques"
+                            frameborder="0"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p class="text-sm text-stone-600">Discussão sobre técnicas estendidas para violoncelo.</p>
+                </div>
+                <!-- Video 14: Música Contemporânea em 8 Passos | Técnicas Estendidas -->
+                <div class="space-y-2">
+                    <h4 class="font-semibold text-base text-blue-700">Música Contemporânea em 8 Passos | Técnicas Estendidas (PT)</h4>
+                    <div class="aspect-video w-full rounded-lg overflow-hidden shadow-lg">
+                        <iframe
+                            class="w-full h-full"
+                            src="https://www.youtube.com/embed/9c0yMKAqAxc"
+                            title="Música Contemporânea em 8 Passos | Técnicas Estendidas"
+                            frameborder="0"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p class="text-sm text-stone-600">Aula em Português sobre técnicas estendidas na música contemporânea.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+    
+    <!-- Modal for content -->
+    <div id="modal" class="modal fixed inset-0 bg-black/60 flex items-center justify-center p-4 opacity-0 pointer-events-none">
+        <div id="modal-content" class="bg-white rounded-lg shadow-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto transform scale-95 transition-transform duration-300">
+            <div class="p-8">
+                <div class="flex justify-between items-start">
+                    <h3 id="modal-title" class="text-2xl md:text-3xl font-bold text-stone-900 mb-4"></h3>
+                    <button id="modal-close" class="text-stone-500 hover:text-stone-800 transition-colors">&times;</button>
+                </div>
+                <div id="modal-body" class="prose prose-stone max-w-none text-stone-700"></div>
+            </div>
+        </div>
+    </div>
+
+
+    <footer class="text-center py-8 mt-16 border-t border-stone-200">
+        <p class="text-sm text-stone-500">Aplicação interativa desenvolvida com base no roteiro de aula sobre a Música Concreta Instrumental de Helmut Lachenmann.</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const navbar = document.getElementById('navbar');
+            const navLinks = navbar.querySelectorAll('.nav-link');
+
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.5
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const id = entry.target.getAttribute('id');
+                        navLinks.forEach(link => {
+                            link.classList.remove('active');
+                        });
+                        const activeLink = document.querySelector(`.nav-link[href="#${id}"]`);
+                        if (activeLink) {
+                            activeLink.classList.add('active');
+                        }
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('section[id]').forEach(section => {
+                observer.observe(section);
+            });
+            
+            navLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    document.querySelector(link.getAttribute('href')).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                });
+            });
+
+            const modal = document.getElementById('modal');
+            const modalContent = document.getElementById('modal-content');
+            const modalTitle = document.getElementById('modal-title');
+            const modalBody = document.getElementById('modal-body');
+            const modalClose = document.getElementById('modal-close');
+
+            const openModal = (title, content) => {
+                modalTitle.textContent = title;
+                modalBody.innerHTML = content;
+                modal.classList.remove('opacity-0', 'pointer-events-none');
+                modalContent.classList.remove('scale-95');
+            };
+
+            const closeModal = () => {
+                modal.classList.add('opacity-0', 'pointer-events-none');
+                modalContent.classList.add('scale-95');
+            };
+
+            document.querySelectorAll('.concept-card, .work-card').forEach(card => {
+                card.addEventListener('click', () => {
+                    openModal(card.dataset.title, card.dataset.content);
+                });
+            });
+
+            modalClose.addEventListener('click', closeModal);
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    closeModal();
+                }
+            });
+
+            const techTabButtons = document.querySelectorAll('.tech-tab-button');
+            const techTabContents = document.querySelectorAll('.tech-tab-content');
+
+            techTabButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const targetId = button.dataset.target;
+
+                    techTabButtons.forEach(btn => {
+                        btn.classList.remove('text-blue-600', 'border-blue-600');
+                        btn.classList.add('text-stone-500', 'border-transparent');
+                    });
+                    button.classList.add('text-blue-600', 'border-blue-600');
+                    button.classList.remove('text-stone-500', 'border-transparent');
+
+                    techTabContents.forEach(content => {
+                        if (content.id === targetId) {
+                            content.classList.remove('hidden');
+                        } else {
+                            content.classList.add('hidden');
+                        }
+                    });
+                });
+            });
+            
+            const chartOptions = {
+                maintainAspectRatio: false,
+                scales: {
+                    r: {
+                        angleLines: { color: 'rgba(0, 0, 0, 0.1)' },
+                        grid: { color: 'rgba(0, 0, 0, 0.1)' },
+                        pointLabels: {
+                            font: { size: 12, family: 'Inter' },
+                            color: '#44403c'
+                        },
+                        ticks: {
+                            backdropColor: 'rgba(255, 255, 255, 0.75)',
+                            color: '#57534e'
+                        }
+                    }
+                },
+                plugins: {
+                    legend: {
+                        position: 'top',
+                         labels: {
+                            font: { size: 14, family: 'Inter' },
+                            color: '#44403c'
+                        }
+                    },
+                     tooltip: {
+                        bodyFont: { size: 12, family: 'Inter' },
+                        titleFont: { size: 14, family: 'Lora' }
+                    }
+                }
+            };
+            
+            const schaefferData = {
+                labels: ['Material Sonoro', 'Método', 'Foco Principal', 'Papel do Performer', 'Tipo de Escuta'],
+                datasets: [
+                    {
+                        label: 'Lachenmann',
+                        data: [5, 5, 4, 5, 4],
+                        fill: true,
+                        backgroundColor: 'rgba(37, 99, 235, 0.2)',
+                        borderColor: 'rgb(37, 99, 235)',
+                        pointBackgroundColor: 'rgb(37, 99, 235)',
+                        pointBorderColor: '#fff',
+                        pointHoverBackgroundColor: '#fff',
+                        pointHoverBorderColor: 'rgb(37, 99, 235)'
+                    },
+                    {
+                        label: 'Schaeffer',
+                        data: [4, 4, 3, 1, 5],
+                        fill: true,
+                        backgroundColor: 'rgba(217, 119, 6, 0.2)',
+                        borderColor: 'rgb(217, 119, 6)',
+                        pointBackgroundColor: 'rgb(217, 119, 6)',
+                        pointBorderColor: '#fff',
+                        pointHoverBackgroundColor: '#fff',
+                        pointHoverBorderColor: 'rgb(217, 119, 6)'
+                    }
+                ]
+            };
+            new Chart(document.getElementById('schaefferChart'), { type: 'radar', data: schaefferData, options: chartOptions });
+
+            const cageData = {
+                labels: ['Filosofia Sonora', 'Composição', 'Papel do Performer', 'Uso de Técnicas', 'Relação com Ruído'],
+                datasets: [
+                    {
+                        label: 'Lachenmann',
+                        data: [4, 5, 5, 4, 4],
+                        fill: true,
+                        backgroundColor: 'rgba(37, 99, 235, 0.2)',
+                        borderColor: 'rgb(37, 99, 235)',
+                        pointBackgroundColor: 'rgb(37, 99, 235)',
+                        pointBorderColor: '#fff',
+                        pointHoverBackgroundColor: '#fff',
+                        pointHoverBorderColor: 'rgb(37, 99, 235)'
+                    }, {
+                        label: 'Cage',
+                        data: [5, 2, 2, 5, 5],
+                        fill: true,
+                        backgroundColor: 'rgba(217, 119, 6, 0.2)',
+                        borderColor: 'rgb(217, 119, 6)',
+                        pointBackgroundColor: 'rgb(217, 119, 6)',
+                        pointBorderColor: '#fff',
+                        pointHoverBackgroundColor: '#fff',
+                        pointHoverBorderColor: 'rgb(217, 119, 6)'
+                    }
+                ]
+            };
+            new Chart(document.getElementById('cageChart'), { type: 'radar', data: cageData, options: chartOptions });
+
+            // Exercise Answer Toggle
+            document.querySelectorAll('.answer-toggle-button').forEach(button => {
+                button.addEventListener('click', () => {
+                    const questionId = button.dataset.question;
+                    const answerBox = document.getElementById(`answer-${questionId}`);
+                    answerBox.classList.toggle('hidden');
+                    if (answerBox.classList.contains('hidden')) {
+                        button.textContent = 'Mostrar Resposta';
+                    } else {
+                        button.textContent = 'Esconder Resposta';
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
